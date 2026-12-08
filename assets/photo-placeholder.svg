@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+<defs><pattern id="t" width="80" height="80" patternUnits="userSpaceOnUse" viewBox="0 0 100 100">
+<rect width="100" height="100" fill="#1e3a6e"/><path d="M50.0,0.0L85.4,85.4L0.0,50.0L85.4,14.6L50.0,100.0L14.6,14.6L100.0,50.0L14.6,85.4L50.0,0.0ZM8.4,-20.3L20.3,8.4L-8.4,20.3L-20.3,-8.4L8.4,-20.3ZM20.3,-8.4L8.4,20.3L-20.3,8.4L-8.4,-20.3L20.3,-8.4ZM108.4,-20.3L120.3,8.4L91.6,20.3L79.7,-8.4L108.4,-20.3ZM120.3,-8.4L108.4,20.3L79.7,8.4L91.6,-20.3L120.3,-8.4ZM8.4,79.7L20.3,108.4L-8.4,120.3L-20.3,91.6L8.4,79.7ZM20.3,91.6L8.4,120.3L-20.3,108.4L-8.4,79.7L20.3,91.6ZM108.4,79.7L120.3,108.4L91.6,120.3L79.7,91.6L108.4,79.7ZM120.3,91.6L108.4,120.3L79.7,108.4L91.6,79.7L120.3,91.6Z" fill="none" stroke="#2b5592" stroke-width="4"/></pattern>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a6e" stop-opacity="0"/><stop offset="1" stop-color="#0f1e3d" stop-opacity=".85"/></linearGradient></defs>
+<rect width="400" height="500" fill="url(#t)"/><rect width="400" height="500" fill="url(#g)"/>
+<circle cx="200" cy="215" r="78" fill="#d9a441"/>
+<path d="M60,500 C70,370 130,320 200,320 C270,320 330,370 340,500 Z" fill="#d9a441"/>
+<text x="200" y="470" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" fill="#1e3a6e" letter-spacing="3">YOUR PHOTO</text>
+</svg>

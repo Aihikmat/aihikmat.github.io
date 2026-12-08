@@ -1,0 +1,146 @@
+{
+ "version": 1,
+ "built_at": "2026-12-07T11:14:28+00:00",
+ "chunks": [
+  {
+   "id": "about#who-is-hikmat",
+   "doc": "about",
+   "title": "Who is Hikmat",
+   "text": "Hikmat Razaghi is an AI engineer based in Vienna, Austria. He builds LLM applications, generative AI products and AI agents, together with the infrastructure they need to be trusted: retrieval, tool integrations through the Model Context Protocol (MCP), evaluation suites, tracing and deployment.",
+   "url": "#about"
+  },
+  {
+   "id": "about#background",
+   "doc": "about",
+   "title": "Background",
+   "text": "Before focusing on agents, Hikmat served computer-vision and language models in production behind FastAPI services, with Streamlit and Gradio front ends. He grew up between cultures and is Central Asian. He enjoys translating between business and engineering.",
+   "url": "#about"
+  },
+  {
+   "id": "about#the-name-and-the-design-of-the-website",
+   "doc": "about",
+   "title": "The name and the design of the website",
+   "text": "حکمت (Hikmat) means wisdom. The patterns on the website come from the tilework of Samarkand and Bukhara and from Hazaragi embroidery. All patterns are generated as SVG in code, and the neural network in the header is drawn on the same girih geometry.",
+   "url": "#about"
+  },
+  {
+   "id": "about#how-hikmat-works",
+   "doc": "about",
+   "title": "How Hikmat works",
+   "text": "Hikmat writes the evaluation set before tuning a prompt. Every project has labelled test cases, task-level metrics and a regression check in CI, so a change to a model or prompt cannot silently make results worse. He builds in five steps: define success, ground the model with retrieval, let agents act through tools, measure, then ship and observe.",
+   "url": "#about"
+  },
+  {
+   "id": "experience#co-founder-and-managing-director-at-aimpress-og",
+   "doc": "experience",
+   "title": "Co-founder and Managing Director at AImpress OG",
+   "text": "At AImpress OG in Vienna, Hikmat builds and runs AI automation for construction and electrical businesses: email triage, reply drafting and incoming-invoice processing. He designs n8n and Zapier workflows with LLMs and runs AI workshops for business owners covering use cases, limits of AI and GDPR.",
+   "url": "#experience"
+  },
+  {
+   "id": "experience#earlier-roles-placeholder",
+   "doc": "experience",
+   "title": "Earlier roles (placeholder)",
+   "text": "TODO: add your real roles. Placeholder: AI Engineer (2025 to present), AI Developer (2023 to 2025) and Software Developer (2020 to 2023).",
+   "url": "#experience"
+  },
+  {
+   "id": "faq#is-hikmat-open-to-new-roles",
+   "doc": "faq",
+   "title": "Is Hikmat open to new roles",
+   "text": "Yes. Hikmat is available for new jobs and open to AI engineering roles in LLMs, generative AI and AI agents, and to freelance projects and interesting collaborations. The fastest way to reach him is email, using the contact section of the website.",
+   "url": "#contact"
+  },
+  {
+   "id": "faq#where-is-hikmat-based",
+   "doc": "faq",
+   "title": "Where is Hikmat based",
+   "text": "Hikmat is based in Vienna, Austria.",
+   "url": "#contact"
+  },
+  {
+   "id": "faq#which-languages-does-hikmat-speak",
+   "doc": "faq",
+   "title": "Which languages does Hikmat speak",
+   "text": "TODO: list your languages. The website currently says he speaks four languages.",
+   "url": "#contact"
+  },
+  {
+   "id": "projects#ai-inbox-triage-and-drafting",
+   "doc": "projects",
+   "title": "AI Inbox Triage and Drafting",
+   "text": "Hikmat builds AI automation workflows in n8n and Zapier that read incoming email, classify and prioritise it, route it to the right place and draft replies. The workflows run in production for business customers, alongside an order-intake automation and a personal AI assistant.",
+   "url": "#work"
+  },
+  {
+   "id": "projects#ai-code-review-bot-sample-project",
+   "doc": "projects",
+   "title": "AI Code Review Bot (sample project)",
+   "text": "A GitHub App that reviews pull requests, ranks findings by severity and learns from developer feedback. It uses FastAPI, a Redis queue and an LLM reviewer. On an evaluation set of seeded bugs it caught 78% of bugs at 1.2 false positives per 100 lines.",
+   "url": "#work"
+  },
+  {
+   "id": "projects#incident-response-copilot-sample-project",
+   "doc": "projects",
+   "title": "Incident Response Copilot (sample project)",
+   "text": "An AI agent that investigates injected production failures through Prometheus, Loki and Kubernetes MCP servers. It found the correct root cause in 31 of 40 chaos scenarios, with a median time of 74 seconds.",
+   "url": "#work"
+  },
+  {
+   "id": "projects#text-to-sql-analyst-sample-project",
+   "doc": "projects",
+   "title": "Text-to-SQL Analyst (sample project)",
+   "text": "An agent that turns plain-language questions into SQL, runs the query in a sandbox, charts the result and explains it. It reached 71% execution accuracy on a BIRD-style benchmark subset.",
+   "url": "#work"
+  },
+  {
+   "id": "projects#this-chatbot",
+   "doc": "projects",
+   "title": "This chatbot",
+   "text": "The \"Ask my Agent\" chatbot on the website is itself a project: retrieval-augmented generation that runs entirely in the visitor's browser. It uses an open-source model through WebLLM and WebGPU, multilingual embeddings with Transformers.js, hybrid keyword and semantic search, and citations. Visitors can upload PDFs, images, Word documents and text files and ask questions about them; the files never leave their browser.",
+   "url": "#work"
+  },
+  {
+   "id": "skills#ai-agents-and-llms",
+   "doc": "skills",
+   "title": "AI agents and LLMs",
+   "text": "Tool-calling agents, planning loops and multi-step workflows with guardrails. Agent frameworks and tools: LangGraph, MCP servers, function calling, Azure OpenAI, Anthropic models and open-weight models.",
+   "url": "#skills"
+  },
+  {
+   "id": "skills#generative-ai",
+   "doc": "skills",
+   "title": "Generative AI",
+   "text": "Multimodal applications with vision and speech, and structured output from language models.",
+   "url": "#skills"
+  },
+  {
+   "id": "skills#retrieval-augmented-generation-rag",
+   "doc": "skills",
+   "title": "Retrieval-augmented generation (RAG)",
+   "text": "Retrieval pipelines with hybrid keyword and semantic search, vector databases such as pgvector and Qdrant, embeddings and rerankers.",
+   "url": "#skills"
+  },
+  {
+   "id": "skills#evaluation",
+   "doc": "skills",
+   "title": "Evaluation",
+   "text": "How Hikmat evaluates LLM systems: evaluation datasets, LLM-as-judge with calibration, regression tests in CI, and Langfuse for tracing.",
+   "url": "#skills"
+  },
+  {
+   "id": "skills#ai-automation",
+   "doc": "skills",
+   "title": "AI automation",
+   "text": "LLM-powered business workflows built with n8n and Zapier, using webhooks, email APIs and LLM APIs: inbox triage, reply drafting, order intake and personal assistants.",
+   "url": "#skills"
+  },
+  {
+   "id": "skills#engineering",
+   "doc": "skills",
+   "title": "Engineering",
+   "text": "Python, TypeScript, FastAPI, Streamlit, Gradio, Docker, Kubernetes, GitHub Actions, Azure and Linux.",
+   "url": "#skills"
+  }
+ ]
+}

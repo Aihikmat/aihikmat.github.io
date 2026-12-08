@@ -1,0 +1,16 @@
+{
+  "about": [
+    {"q": "Where is Hikmat based?", "expect": ["faq#where-is-hikmat-based", "about#who-is-hikmat"]},
+    {"q": "What does the name Hikmat mean?", "expect": ["about#the-name-and-the-design-of-the-website"]},
+    {"q": "Has he built automations with n8n or Zapier?", "expect": ["projects#ai-inbox-triage-and-drafting", "skills#ai-automation", "experience#co-founder-and-managing-director-at-aimpress-og"]},
+    {"q": "Is he available for a job?", "expect": ["faq#is-hikmat-open-to-new-roles"]},
+    {"q": "How does he evaluate LLM systems?", "expect": ["about#how-hikmat-works", "skills#evaluation"]},
+    {"q": "Which vector databases does he know?", "expect": ["skills#retrieval-augmented-generation-rag"]},
+    {"q": "Tell me about the code review bot", "expect": ["projects#ai-code-review-bot-sample-project"]},
+    {"q": "What did the incident copilot achieve?", "expect": ["projects#incident-response-copilot-sample-project"]},
+    {"q": "Where do the website patterns come from?", "expect": ["about#the-name-and-the-design-of-the-website"]},
+    {"q": "What is AImpress?", "expect": ["experience#co-founder-and-managing-director-at-aimpress-og"]},
+    {"q": "Does the chatbot send my files to a server?", "expect": ["projects#this-chatbot"]},
+    {"q": "Which agent frameworks does he use?", "expect": ["skills#ai-agents-and-llms"]}
+  ]
+}

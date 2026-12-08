@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Code Review Bot · Case study · Hikmat Razaghi</title>
+  <meta name="description" content="Case study: a GitHub App that reviews pull requests with an LLM, with evaluation on seeded bugs.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500;700&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/patterns.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Hikmat Razaghi, home">
+        <span class="suzani-wrap" data-pattern="suzani"></span>
+        <span class="fa" lang="fa">حکمت</span>
+        <span class="brand-latin">Hikmat Razaghi</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch between day and night theme">
+          <span class="dot" aria-hidden="true"></span><span class="theme-label">Day</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- TODO: this is a template — copy it for each project -->
+    <section class="cs-hero">
+      <div class="wrap">
+        <div>
+          <a class="back" href="../index.html#work">← All projects</a>
+          <div class="eyebrow">Case study · Sample</div>
+          <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">AI Code Review Bot</h1>
+          <p class="hero-lede" style="max-width:48ch">A GitHub App that reviews every pull request, posts ranked inline comments and learns which findings developers actually find useful.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/Aihikmat" rel="noopener">View code</a>
+            <a class="btn btn-ghost" href="#demo">Watch demo</a>
+          </div>
+        </div>
+        <div class="arch">
+          <div class="arch-art"><div data-pattern="star-tile" data-size="90"></div></div>
+          <svg class="arch-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="f2" d="M7,100 L7,42 C7,26 28,15 50,8 C72,15 93,26 93,42 L93,100"/><path class="f1" d="M0.5,100 L0.5,40 C0.5,20 24,8 50,0.5 C76,8 99.5,20 99.5,40 L99.5,100"/></svg>
+          <span class="arch-num" lang="fa">۱</span>
+        </div>
+      </div>
+      <div class="wrap cs-summary">
+        <div class="fact"><b>78%</b><span>seeded bugs caught</span></div>
+        <div class="fact"><b>1.2</b><span>false positives / 100 lines</span></div>
+        <div class="fact"><b>41 s</b><span>median review time</span></div>
+        <div class="fact"><b>€0.03</b><span>cost per review</span></div>
+      </div>
+    </section>
+
+    <div class="band-ikat" data-pattern="ikat" data-height="34"></div>
+
+    <section>
+      <div class="wrap cs-body">
+        <nav class="toc" aria-label="On this page">
+          <a href="#problem">Problem</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#decisions">Key decisions</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#lessons">Lessons learned</a>
+          <a href="#demo">Demo</a>
+        </nav>
+        <article class="prose">
+          <h2 id="problem">Problem</h2>
+          <p>Code review is slow, and the boring checks crowd out the interesting ones. Most AI review tools comment on everything, so developers learn to ignore them. The goal was a reviewer that comments rarely, but is right when it does.</p>
+
+          <h2 id="architecture">Architecture</h2>
+          <pre class="diagram">GitHub webhook ──▶ FastAPI ──▶ Redis queue ──▶ Review worker
+                                                    │
+                     ┌──────────────────────────────┼──────────────────┐
+                     ▼                              ▼                  ▼
+               Diff parser                  Context gatherer       LLM reviewer
+                     │                              │                  │
+                     └──────────────▶ Ranking &amp; dedup ◀────────────────┘
+                                            │
+                               Postgres ◀───┴───▶ GitHub comments
+                                            │
+                                   Langfuse traces · eval CI</pre>
+
+          <h2 id="decisions">Key decisions</h2>
+          <div class="adr"><h3>ADR-001 · Queue + worker instead of reviewing inside the webhook</h3><p>GitHub expects a webhook response within seconds; reviews take 20–90 s. A Redis queue keeps the webhook fast and makes retries safe.</p></div>
+          <div class="adr"><h3>ADR-002 · Rank and cap comments per PR</h3><p>Precision mattered more than recall for adoption, so findings below a severity threshold are dropped and at most five comments are posted.</p></div>
+          <div class="adr"><h3>ADR-003 · Seeded-bug evaluation set</h3><p>Real review labels are noisy. Planting known bugs into PRs from permissively licensed repos gives reliable ground truth.</p></div>
+
+          <h2 id="evaluation">Evaluation</h2>
+          <p>Evaluated on 80 PRs with seeded bugs and 30 clean PRs. The suite runs in CI on every prompt or model change.</p>
+          <table class="metrics">
+            <thead><tr><th>Variant</th><th>Recall</th><th>False pos. / 100 lines</th><th>Cost / review</th></tr></thead>
+            <tbody>
+              <tr><td>Baseline prompt</td><td class="num">64%</td><td class="num">3.8</td><td class="num">€0.02</td></tr>
+              <tr><td>+ repository context</td><td class="num">73%</td><td class="num">2.1</td><td class="num">€0.04</td></tr>
+              <tr><td>+ ranking &amp; cap (final)</td><td class="num">78%</td><td class="num">1.2</td><td class="num">€0.03</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="lessons">Lessons learned</h2>
+          <p>Most false positives came from the model not seeing code outside the diff. Adding the definitions of changed functions fixed more problems than any prompt change.</p>
+
+          <h2 id="demo">Demo</h2>
+          <p>Add a short video or GIF here showing a PR being reviewed end to end.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="band-hz-thin" data-pattern="hazaragi" data-cell="2"></div>
+    <div class="wrap">
+      <div><h4>Hikmat Razaghi</h4><p style="margin:0">AI engineer · Vienna</p></div>
+      <ul><li><a href="https://github.com/Aihikmat" rel="noopener">GitHub</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+      <div class="legal"><span>© <span data-year>2026</span> Hikmat Razaghi</span></div>
+    </div>
+  </footer>
+</body>
+</html>
